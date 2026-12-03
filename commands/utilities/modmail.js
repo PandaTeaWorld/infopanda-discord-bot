@@ -60,10 +60,41 @@ module.exports = {
 				.setName('ticket-id')
 				.setDescription('Ticket number shown in the staff notification.')
 				.setMinValue(1)
-				.setRequired(true))),
+				.setRequired(true)))
+		.addSubcommand(subcommand => subcommand
+			.setName('privacy')
+			.setDescription('View how Modmail handles support messages and ticket data.')),
 
 	async execute(interaction) {
 		const subcommand = interaction.options.getSubcommand();
+
+		if (subcommand === 'privacy') {
+			const privacyEmbed = new EmbedBuilder()
+				.setColor('#CA7599')
+				.setTitle('Bamboo SMP Modmail Privacy Policy')
+				.setDescription('Here is how this bot currently handles messages sent to Modmail.')
+				.addFields(
+					{
+						name: 'Who can see your messages',
+						value: 'Your Modmail DMs, including message text and attachment links, are forwarded to members of the configured support server’s staff role. Staff replies are sent back to you by DM.',
+					},
+					{
+						name: 'What the bot stores',
+						value: 'The bot database stores ticket metadata: your Discord user ID, the support server ID, ticket status, and (when closed) the closing time and staff member ID. It does not store Modmail message text or attachments in that database.',
+					},
+					{
+						name: 'Attachments and Discord data',
+						value: 'Attachment names and links are included in staff notifications. Discord processes and hosts messages, DMs, and attachments under its own policies. Staff may also retain information outside this bot.',
+					},
+					{
+						name: 'Retention and deletion',
+						value: 'Closing a ticket changes its status but does not delete its messages or ticket record. This bot does not provide an automatic retention period or a user-facing deletion feature.',
+					},
+				)
+				.setFooter({ text: 'This describes the bot’s current behavior; it is not legal advice.' });
+
+			return interaction.editReply({ embeds: [privacyEmbed] });
+		}
 
 		if (subcommand === 'setup') {
 			if (!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild)) {
