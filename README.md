@@ -17,3 +17,7 @@ More features will be added overtime.
 - Honeypot — catches hacked/compromised accounts and depending on punishments the bot will softban or timeout accounts for a said amount of times.
 - Welcome / Leave Messages — Automatically greet or say goodbye to users.
 - Embeds — Build fully customizable embeds with ease.
+# Tech Stack
+- Node.js — Runtime environment
+- Discord.js — API wrapper for Discord bots
+- Sequelize ORM — Database abstraction
